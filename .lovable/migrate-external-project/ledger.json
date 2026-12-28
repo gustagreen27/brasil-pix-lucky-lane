@@ -1,0 +1,72 @@
+[
+  {
+    "capability": "code",
+    "source": "154 source files",
+    "outcome": "Recreate original pages",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schema",
+    "source": "site_settings,user_roles",
+    "outcome": "Lovable Cloud",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "No export supplied",
+    "outcome": "Defaults from source only",
+    "status": "pending",
+    "next_action": "Existing settings export needed"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Original admin authentication",
+    "outcome": "Cloud email/password",
+    "status": "pending",
+    "next_action": "Original accounts export or fresh signup needed"
+  },
+  {
+    "capability": "authorization",
+    "source": "Admin role and RLS",
+    "outcome": "Preserve access controls",
+    "status": "partially_verified",
+    "next_action": "Guest access denied in browser; administrator sign-in and logo upload require owner confirmation email."
+  },
+  {
+    "capability": "assets",
+    "source": "19 downloaded assets",
+    "outcome": "Re-upload to this project",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers",
+    "source": "Illustrative Pix only",
+    "outcome": "Preserve simulation without real charges",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "public endpoints",
+    "source": "None found in source routes",
+    "outcome": "Not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "None found",
+    "outcome": "Not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "verification",
+    "source": "Original tests",
+    "outcome": "Run tests and browser flows",
+    "status": "verified",
+    "next_action": ""
+  }
+]

@@ -10,33 +10,148 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CarrinhoRouteImport } from './routes/carrinho'
+import { Route as ConferirRouteImport } from './routes/conferir'
+import { Route as MinhasApostasRouteImport } from './routes/minhas-apostas'
+import { Route as PagamentoRouteImport } from './routes/pagamento'
+import { Route as ResultadosRouteImport } from './routes/resultados'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as JogosGameIdRouteImport } from './routes/jogos.$gameId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarrinhoRoute = CarrinhoRouteImport.update({
+  id: '/carrinho',
+  path: '/carrinho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConferirRoute = ConferirRouteImport.update({
+  id: '/conferir',
+  path: '/conferir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinhasApostasRoute = MinhasApostasRouteImport.update({
+  id: '/minhas-apostas',
+  path: '/minhas-apostas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagamentoRoute = PagamentoRouteImport.update({
+  id: '/pagamento',
+  path: '/pagamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultadosRoute = ResultadosRouteImport.update({
+  id: '/resultados',
+  path: '/resultados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const JogosGameIdRoute = JogosGameIdRouteImport.update({
+  id: '/jogos/$gameId',
+  path: '/jogos/$gameId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/conferir': typeof ConferirRoute
+  '/minhas-apostas': typeof MinhasApostasRoute
+  '/pagamento': typeof PagamentoRoute
+  '/resultados': typeof ResultadosRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/jogos/$gameId': typeof JogosGameIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/conferir': typeof ConferirRoute
+  '/minhas-apostas': typeof MinhasApostasRoute
+  '/pagamento': typeof PagamentoRoute
+  '/resultados': typeof ResultadosRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/jogos/$gameId': typeof JogosGameIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/conferir': typeof ConferirRoute
+  '/minhas-apostas': typeof MinhasApostasRoute
+  '/pagamento': typeof PagamentoRoute
+  '/resultados': typeof ResultadosRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/jogos/$gameId': typeof JogosGameIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/carrinho'
+    | '/conferir'
+    | '/minhas-apostas'
+    | '/pagamento'
+    | '/resultados'
+    | '/admin'
+    | '/jogos/$gameId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/carrinho'
+    | '/conferir'
+    | '/minhas-apostas'
+    | '/pagamento'
+    | '/resultados'
+    | '/admin'
+    | '/jogos/$gameId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/carrinho'
+    | '/conferir'
+    | '/minhas-apostas'
+    | '/pagamento'
+    | '/resultados'
+    | '/_authenticated/admin'
+    | '/jogos/$gameId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  CarrinhoRoute: typeof CarrinhoRoute
+  ConferirRoute: typeof ConferirRoute
+  MinhasApostasRoute: typeof MinhasApostasRoute
+  PagamentoRoute: typeof PagamentoRoute
+  ResultadosRoute: typeof ResultadosRoute
+  JogosGameIdRoute: typeof JogosGameIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +163,93 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrinho': {
+      id: '/carrinho'
+      path: '/carrinho'
+      fullPath: '/carrinho'
+      preLoaderRoute: typeof CarrinhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conferir': {
+      id: '/conferir'
+      path: '/conferir'
+      fullPath: '/conferir'
+      preLoaderRoute: typeof ConferirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minhas-apostas': {
+      id: '/minhas-apostas'
+      path: '/minhas-apostas'
+      fullPath: '/minhas-apostas'
+      preLoaderRoute: typeof MinhasApostasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagamento': {
+      id: '/pagamento'
+      path: '/pagamento'
+      fullPath: '/pagamento'
+      preLoaderRoute: typeof PagamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resultados': {
+      id: '/resultados'
+      path: '/resultados'
+      fullPath: '/resultados'
+      preLoaderRoute: typeof ResultadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/jogos/$gameId': {
+      id: '/jogos/$gameId'
+      path: '/jogos/$gameId'
+      fullPath: '/jogos/$gameId'
+      preLoaderRoute: typeof JogosGameIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  CarrinhoRoute: CarrinhoRoute,
+  ConferirRoute: ConferirRoute,
+  MinhasApostasRoute: MinhasApostasRoute,
+  PagamentoRoute: PagamentoRoute,
+  ResultadosRoute: ResultadosRoute,
+  JogosGameIdRoute: JogosGameIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

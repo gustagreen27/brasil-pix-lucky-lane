@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# Project architecture
+
+- Recreate the source project using TanStack Start file routes; keep shared branding in the root layout to preserve the original navigation.
+- Store simulation carts and tickets in Lovable Cloud under the authenticated visitor ID, including anonymous sessions; row-level security isolates each visitor.
+- Keep payments illustrative and never connect the demonstration QR to a real payment provider because the source is an entertainment simulator.
+- Re-upload source media to this project's asset storage and retain asset pointers; another project's asset URLs are not portable.
